@@ -1,0 +1,36 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<input type="hidden" name="id" value="{{beneSocio[0][0]}}">
+			<input type="hidden" name="id_socio" value="{{idSocio}}">
+			<div class="mb-3">
+				<label class="form-label">Nombre</label>
+				<input type="text" name="nombre" value="{{beneSocio[0][1]}}" class="form-control" onkeypress="isLetter(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Cedula</label>
+				<input type="text" name="cedula"  value="{{beneSocio[0][2]}}"class="form-control" onkeyup="formatoCedula(this);" onchange="formatoCedula(this);" maxlength="13">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Telefono</label>
+				<input type="text" name="telefono" value="{{beneSocio[0][3]}}" class="form-control" onkeyup="formatoMovil(this);" onchange="formatoMovil(this);" maxlength="14">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Direccion</label>
+				<textarea class="form-control" name="direccion" value="{{beneSocio[0][4]}}" rows="3" onkeypress="isAlphaNumeric2(event);">{{beneSocio[0][4]}}</textarea>
+			</div>
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/beneficiario_socio?idSocio={{idSocio}}" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

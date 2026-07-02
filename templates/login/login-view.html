@@ -1,0 +1,65 @@
+{% extends 'base/base-frontend.html' %}
+
+{% block container %}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-6 col-sm-2"> <a href="/">
+            <button type="button" class="btn btn-link">
+             <img src="./static/img/used/home.png"width="80" height="80" class="img-fluid button">
+            </button>
+            </a>
+        </div>
+        <div class="col-6 col-md-4"> </div>  
+        <div class="col-6 col-md-4"></div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+  
+    <div class="col-6 col-md-6" style="background-color:LightSkyBlue"> 
+        <div class="page-heroe bg-image" style="background-image: url(../static/img/coop.png);">
+            <div class="hero-section">
+              <div class="container text-center wow flip" data-wow-delay="1s">
+                <img src="/static/img/coop2.png" class="img-fluid logologin" width="300px">
+              </div>
+            </div>
+          </div>
+    </div>
+    <div class="col-6 col-md-6">
+        <div class="pincipal bg-success p-2 text-dark bg-opacity-10"  style="background-image:url(./static/img/acss.jpg);">
+            <div class="login" style="margin-right:50%;"> 
+                <form class= "form-outline mb-4" style="background-color:PeachPuff" action="/login" method="POST">
+					<pre></pre>
+                        <h2 class="form_titulo text-center" style="color:DarkSlateGray;">Inicie Sesion</h2><br>
+                        <div class="form-group ">
+                            <label class="form-label" for="form2Example1" style="font-size:x-large; margin-left:20%;">Correo:</label>
+                            <pre></pre>
+                            <input type="email" class="form-input" name="email" style="margin-left:20%;">
+                              
+                            <div class="form-group">
+                                <pre></pre>
+                            <label class="form-label" for="form2Example2" style="font-size:x-large; margin-left:20%;">Contraseña:</label>
+                            <pre></pre>
+                            <input type="password" class="form-input" name="password" style="margin-left:20%;">
+                            <pre></pre>
+                            <p><a href="/user_forget_password_email" style="margin-left:20%;">¿Olvidaste tu Contraseña? </a></p>
+                        </div>             
+                        <pre></pre>
+                        <div class="form-group">
+                            <button class="btn btn-primary btn-block" style="margin-left:20%;">Entrar</button>
+                        
+                            <div class="text-center" style="margin-left:15%">
+							<pre></pre>
+                            <p>¿No es un miembro? <a href="/registro">Registrate Aqui</a></p>
+                            <pre></pre>
+                        </div>   
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<script>window.scrollBy(0,400)</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+{% endblock %}

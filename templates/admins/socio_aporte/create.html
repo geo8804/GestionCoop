@@ -1,0 +1,39 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %}
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<!--div class="mb-3">
+				<label class="form-label">Retiro</label>
+				<input type="text" name="retiro" value="0.00" class="form-control" onkeypress="isDecimal(this,event);">
+			</div-->
+			<div class="mb-3">
+				<label class="form-label">Deposito</label>
+				<input type="text" name="deposito" value="0.00" class="form-control" onkeypress="isDecimal(this,event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Interés</label>
+				<input type="text" name="intereses" value="0.00" class="form-control" onkeypress="isDecimal(this,event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Socios</label>
+				<select class="form-select" name="id_socio" aria-label="Default select example" required>
+					<option></option>
+					{% for value in dataSocio %}
+						<option value="{{value[0]}}">{{value[1]}}</option>
+					{% endfor %}
+				</select>
+			</div>
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/socio_aporte" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

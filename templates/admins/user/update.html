@@ -1,0 +1,184 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<input type="hidden" name="id" value="{{usuario[0][0]}}">
+			<div class="mb-3">
+				<label class="form-label">Nombre</label>
+				<input type="text" name="nombre" value="{{usuario[0][1]}}" class="form-control" onkeypress="isLetter(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Apellido</label>
+				<input type="text" name="apellido" value="{{usuario[0][2]}}" class="form-control" onkeypress="isLetter(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Telefono</label>
+				<input type="text" name="telefono" value="{{usuario[0][3]}}" class="form-control" onkeyup="formatoMovil(this);" onchange="formatoMovil(this);" maxlength="14">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Direccion</label>
+				<textarea class="form-control" name="direccion" value="{{usuario[0][4]}}" rows="3" onkeypress="isAlphaNumeric2(event);">{{usuario[0][4]}}</textarea>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Usuario</label>
+				<input type="text" name="nickname" value="{{usuario[0][5]}}" class="form-control" onkeypress="isAlphaNumeric(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Contraseña</label>
+				<input type="password" name="password" class="form-control">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Departamentos</label>
+				<select class="form-select" name="id_departamento" aria-label="Default select example">
+					<option></option>
+					{% for value in dataDepartamento %}
+						{% if value[0] == usuario[0][6] %}
+							<option value="{{value[0]}}" selected>{{value[1]}}</option>
+						{% else %}
+							<option value="{{value[0]}}">{{value[1]}}</option>
+						{% endif %}
+					{% endfor %}
+				</select>
+			</div>
+
+			<fieldset class="border p-2">
+				<legend class="float-none w-auto">Accesos</legend>
+			
+				<div class="mb-3">
+					<div class="row align-items-start">
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio" {% if 'socio' in accesos %} checked {% endif %}>
+							Socio
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio-create" {% if 'socio-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio-update" {% if 'socio-update' in accesos %} checked {% endif %}>
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio_aporte" {% if 'socio_aporte' in accesos %} checked {% endif %}>
+							Socio Aporte
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio_aporte-create" {% if 'socio_aporte-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="prestamo" {% if 'prestamo' in accesos %} checked {% endif %}>
+							Prestamo
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="prestamo-create" {% if 'prestamo-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="prestamo-update" {% if 'prestamo-update' in accesos %} checked {% endif %}>
+									Update
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			
+				<div class="mb-3">
+					<div class="row align-items-start">
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="familiar_socio" {% if 'familiar_socio' in accesos %} checked {% endif %}>
+							Familiar Socio
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="familiar_socio-create" {% if 'familiar_socio-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="familiar_socio-update" {% if 'familiar_socio-update' in accesos %} checked {% endif %}>
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="beneficiario_socio" {% if 'beneficiario_socio' in accesos %} checked {% endif %}>
+							Beneficiario Socio
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="beneficiario_socio-create" {% if 'beneficiario_socio-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="beneficiario_socio-update" {% if 'beneficiario_socio-update' in accesos %} checked {% endif %}>
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="detalle_prestamo" {% if 'detalle_prestamo' in accesos %} checked {% endif %}>
+							Detalle Prestamo
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="detalle_prestamo-create" {% if 'detalle_prestamo-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<div class="row align-items-start">
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="departamento" {% if 'departamento' in accesos %} checked {% endif %}>
+							Departamento
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="departamento-create" {% if 'departamento-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="departamento-update" {% if 'departamento-update' in accesos %} checked {% endif %}>
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="user" {% if 'user' in accesos %} checked {% endif %}>
+							User
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="user-create" {% if 'user-create' in accesos %} checked {% endif %}>
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="user-update" {% if 'user-update' in accesos %} checked {% endif %}>
+									Update
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</fieldset>
+
+			<div class="mb-3 form-check">
+				<input type="checkbox" name="estado" {{usuario[0][7]}} class="form-check-input">
+				<label class="form-check-label">Estado</label>
+			</div>
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/user" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

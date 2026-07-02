@@ -1,0 +1,127 @@
+{% extends 'layout.html' %} 
+{% block title %} Login {% endblock %}
+
+{% block content %}
+<body class="home">
+
+<div class="container-fluid">
+    <div class="row align-items-start">
+      <div class="col">
+        <div class="col-6 col-sm-3"> <a href="/">
+            <button type="button" class="btn btn-link">
+             <img src="./static/imagenes/used/home.png"width="80" height="80" class="img-fluid button">
+            </button>
+            </a>
+        </div>
+      </div>
+      <div class="col">
+        
+      </div>
+      <div class="col">
+       
+      </div>
+    </div>
+    <div class="row align-items-center">
+      <div class="col">
+       
+      </div>
+      <div class="col">
+        <div class="inicio">
+            <h1> UNA CORDIAL BIENVENIDA! </h1>
+            <h1 style="color:rgb(1, 98, 1);"> {{ session['nombre'] }} ...</h1>
+            <img src="./static/imagenes/used/user1.png" class="img-fluid" alt="Sample image">
+            <h2>Se encuentra debidamente registrado en este sistema, pero aún no pertenece a la cooperativa, para completar el registro debe depositar una copia de su cédula de identidad en las oficinas y completar los pasos de ingreso.</h2>
+            <pre></pre>
+            <pre></pre>
+            <h4>Luego del ingreso, se activará su usuario y podrá observar el estado de sus ahorros, prestamos y otros servicios.</h4>
+            <pre></pre>
+            <pre></pre>
+            <button type="button" class="btn btn-dark"><a href="/layout">Cerrar Sesión</a></button>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            <pre></pre>
+            
+            <h6>Si ya ha completado lo antes mencionado, comuníquese con nosotros haciendo click <button><a href="/contacto">aquí!!</a></button></h6> 
+            
+        </div>
+      </div>
+      <div class="col">
+        
+      </div>
+    </div>
+    <div class="row align-items-end">
+      <div class="col">
+      
+      </div>
+      <div class="col">
+        
+      </div>
+      <div class="col">
+       
+      </div>
+    </div>
+  </div>
+   
+</body>
+
+    <!-- Pié de Página-->
+    <div class="container-fluid">
+        <div class="row" style="background-color: rgb(60, 63, 66);">
+          <figure class="text-end">
+            <pre></pre>
+            <blockquote class="blockquote" style="color: aliceblue;">
+              <p>
+                <cite title="Source Title">COOPRAVANE</cite></p>
+            </blockquote>
+            <figcaption class="blockquote-footer">
+                <cite title="Source Title">Calle 06 Esquina Jesus Piñeiro, El Cacique, Santo Domingo Rep.Dom.</cite>
+            </figcaption>
+            <div>
+            
+             <img src="/static/imagenes/logo.png" class="img-fluid float-end" width="100px">
+            
+            </div>
+          </figure>
+        <pre></pre>
+        <pre></pre>
+        <pre></pre>
+      
+     
+        </div>
+</div>
+<div class="container-fluid">
+      <div class="row" style="background-color: rgb(23, 25, 27);">
+      <pre></pre>
+      <figure class="text-end">
+        <blockquote class="blockquote" style="color: aliceblue;">
+          <p>
+          Carlos Ramírez - Jorge García - Ahnsy Limbal</p>
+        </blockquote>
+        <figcaption class="blockquote-footer">
+            Proyecto Monográfico 48 Grupo 04  <cite title="Source Title">Universidad Autónoma de Santo Domingo 2022</cite>
+        </figcaption>
+        <img src="/static/imagenes/used/git.png" class="img-fluid float-end" width="25px">
+        <img src="/static/imagenes/used/css.png" class="img-fluid float-end" width="25px">
+        <img src="/static/imagenes/used/html.png" class="img-fluid float-end" width="25px">
+        <img src="/static/imagenes/used/py.png" class="img-fluid float-end" width="25px">
+  
+      </figure>
+      <pre></pre>
+      </div>
+</div>
+  
+  <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+</body>
+</html>
+{% endblock %}

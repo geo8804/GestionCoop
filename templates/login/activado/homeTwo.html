@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="copyright" content="MACode ID, https://macodeid.com/">
+  <title>COOPRAVANE</title>
+  <link rel="stylesheet" href="../static/css/maicons.css">
+  <link rel="stylesheet" href="../static/css/bootstrap.css">
+  <link rel="stylesheet" href="../static/vendor/owl-carousel/css/owl.carousel.css">
+  <link rel="stylesheet" href="../static/vendor/animate/animate.css">
+  <link rel="stylesheet" href="../static/css/theme.css">
+  <link rel="stylesheet" type="text/css" href="{{url_for('static',filename='css/library/bootstrap-5.1.3/dist/css/bootstrap.min.css')}}">
+  <link rel="stylesheet" type="text/css" href="{{url_for('static',filename='css/frotend/base/base.css')}}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+  
+    {% block css %} {% endblock %}
+</head>
+  <!-- Back to top button -->
+  <div class="back-to-top"></div>
+
+  <header>
+    <pre></pre>
+    <div class="topbar" style="background-color:rgb(255, 255, 255);">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6 text-sm">
+          </div>
+           <div class="topbar" style="background-color:rgb(241, 238, 238);"> 
+            {% if session['isLoginUserFront'] == True %}
+            
+                <li class="navbar bg-dark fixed-top">
+                     <a class="navbar-brand" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
+                     aria-expanded="false" >
+                       {{session['nombreUserFront']}}
+                       {{session['apellidoUserFront']}}
+                       
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="collapse">
+                       <li><a class="dropdown-item" style="background-color:lightblue" href="/activado">Sesión Principal</a></li>
+                       <li><a class="dropdown-item" style="background-color:lightblue" href="/logout">Cerrar Sesión</a></li>
+                    </ul>
+                </li>
+            {% else %}
+                  <a class="btn btn-success float-end" href="/login" role="button">Iniciar Sesión</a>
+                  <a class="btn btn-info float-end" href="/login" role="button">Registrate Aquí</a>
+          
+           {% endif %}
+          <pre></pre>
+        </div> <!-- .row -->
+      </div> <!-- .container -->
+    </div> <!-- .topbar -->
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+      <div class="container-fluid">
+        <a class="nav-link" href="/home">
+             <img src="/static/img/logo2.png" class="img-fluid" style="margin-right:30px;" width="400px">
+        </a>
+        </div>
+     
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupport" aria-controls="navbarSupport" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupport">
+
+              <a class="nav-link" href="/prestamos"> Préstamos
+                <img src="/static/img/used/serv.png" class="img-fluid" width="40%"> 
+              </a>
+
+              <a class="nav-link" href="/ahorros"> Ahorros
+                <img src="/static/img/used/ahrr.png" class="img-fluid" width="30%"> 
+              </a>
+        
+              <a class="nav-link" href="/contacto">  Ubicación y Contacto
+                <img src="/static/img/used/loc.png" class="img-fluid" width="13%">
+              </a>
+        
+              <a class="nav-link" href="/nosotros"> Nosotros
+                <img src="/static/img/used/pinos.png" class="img-fluid" width="25%">
+              </a>        
+    
+                 
+        </div> <!-- .navbar-collapse -->
+      </div> <!-- .container -->
+    </nav>
+  </header>
+  <nav class="navbar navbar-dark bg-dark">    
+    <div class="mx-auto" style="width: 900px; color: rgb(178, 200, 200);">
+      Cooperativa de Ahorros, Crédito y Servicios Múltiples de los Trabajadores Independientes Ramón Vanelder Espinal
+    </div>
+   </nav>
+
+  <div class="page-hero bg-image" style="background-image: url(../static/img/fondo.jpg);">
+    <div class="hero-section">
+      <div class="container text-center wow zoomIn">
+        <img src="/static/img/logo.png" class="img-fluid" width="300px">
+      </div>
+    </div>
+  </div>
+<pre></pre>
+<pre></pre>
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+  <ul class=flashes style="margin-left:40%;">
+    <pre></pre>
+    <pre></pre>
+    {% for message in messages %}
+    <li> <h1 style="color:red;">{{ message }} </h1></li>
+     {% endfor %}
+  </ul>
+{% endif %}
+{% endwith %}
+{% block container %} {% endblock %}
+<pre></pre>
+<pre></pre>
+<body>
+<body class="home">
+    <div class="inicio">
+
+    <div class="inicio">
+        <h1> BIENVENIDO! </h1> <h1 style="color:green;"> {{ session['nombreUserFront'] }}</h1>
+        <!--h1> tu tipo es {{ session['tipoUserFront'] }}</h1-->
+        {% if session['tipoUserFront'] == 2 %}
+            <h1 style="color:darkblue"> Gracias por pertenecer a nuestra Cooperativa, puede consultar sus ahorros y prestamos en los siguientes iconos:</h1>
+            
+            <pre></pre>
+            <pre></pre>
+            <div class="row section featured topspace">
+                <div class="row">
+                    <div class="col-sm-6 col-md-3 text-center">
+                      <div class="card" style="width: 18rem;">
+                        <pre></pre>
+                        <img src="./static/img/ops/usr.png" width="100" height="100" class="img-fluid" style="margin-left:90px;">
+                        <div class="card-body">
+                         <h3 class="card-title">Datos del Usuario</h3>
+                            <pre></pre>
+                            <pre></pre>
+                            <p class="card-text" "fa fa-align-left"></p>
+                                <h4 style="color:rgb(11, 68, 11);"> Codigo de Usuario: {{ session['idUserFront'] }}</h4>
+                                <pre></pre>
+                                <h4> Nombre: {{ session['nombreUserFront'] }}</h4>
+                                <pre></pre>
+                                <h4> Apellido: {{ session['apellidoUserFront'] }}</h4>
+                                <pre></pre>
+                                <h4> Correo: {{ session['emailUserFront'] }}</h4>
+                            </p>
+                            <a href="/login" class="btn btn-danger">Cerrar Sesión</a>
+                        </div>
+                    </div> 
+                       
+                    </div>
+                    <div class="col-sm-6 col-md-3 text-center">
+                      <div class="card" style="width: 18rem;">
+                       <pre></pre>
+                        <img src="./static/img/ops/prs.png" width="100" height="100" class="img-fluid" style="margin-left:90px;">
+                        <div class="card-body">
+                          <h3 class="card-title">Datos de Prestamos</h3>
+                            <p class="card-text">
+                            <form action="/montop" method="POST">
+                              <div>
+                                <pre></pre>
+                                <input hidden type="id_socio" name="id_socio" value= "{{ session['idUserFront'] }}" style="color:rgb(160, 158, 158);">
+                                <div>
+                                <pre></pre>
+                                <pre></pre>
+                                </div>
+                                <div>
+                                <a href="/prestamo-frontend" class="btn btn-warning">Ver detalle de Prestamos</a>
+                              </div>
+                            </form>
+                            </p>
+                        </div>       
+                      </div> 
+                    </div>
+                </div>
+                    <div class="col-sm-6 col-md-3 text-center">
+                      <div class="card" style="width: 18rem;">
+                        <pre></pre>
+                        <img src="./static/img/ops/ahrr.png" width="100" height="100" class="img-fluid" style="margin-left:90px;">
+                        <div class="card-body">
+                          <h3 class="card-title">Balance de Aportes del Socio</h3>
+                            <p class="card-text">
+                            <form action="/ahorroc" method="POST">
+                              <div>
+                                <!--h5 style="color:rgb(10, 82, 10);">Número de cuenta:</h5>
+                                <pre></pre>
+                                <input hidden type="id_socio" name="id_socio" value= "{{ session['idUserFront'] }}" style="color:rgb(160, 158, 158);"-->            
+                                <div>
+                                <pre></pre>
+                                <!--h5 style="color:rgb(10, 82, 10);">Cuenta de Ahorro No.:</h5-->
+                                <!--input type="id" name="id">
+                                <abbr title="Puede encontrar el su número de cuenta en su factura o comunicándose con nosotros"><h4>?</h4></abbr>.
+                                <pre></pre-->
+                              
+                                <!--button class="btn btn-info">Ver datos</button-->
+                                <a href="/socio_aporte-frontend" class="btn btn-info">Ver Balance de Aportes Realizados</a>
+                              </div>
+                            </form>
+                            </p>
+                        </div>    
+                      </div>         
+                    </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3 text-center">
+                        <div class="card" style="width: 18rem;">
+                            <pre></pre>
+                            <img src="./static/img/ops/nt.png" width="100" height="100" class="img-fluid" style="margin-left:90px;">
+                            <div class="card-body">
+                            <h3 class="card-title">Notificación</h3>
+                                <pre></pre>
+                                <pre></pre>
+                                <p class="card-text">
+                                <h6>No tiene notificaciones </h6>
+                                <pre></pre>
+                                <pre></pre>
+                                <pre></pre>
+                                <pre></pre>
+                                <pre></pre>
+                                <pre></pre>
+                                <pre></pre>
+                                <pre></pre>
+                                </p>
+                            </div>
+                        </div> 
+                    </div>
+                  </div>
+            </div> <!-- / section -->
+          </div>
+
+        {% else %}
+            <h1 style="color:darkred"> Usted se encuentra debidamente registrado en este sistema, pero aún no es miembro de la cooperativa. Para completar el registro debe depositar una copia de su cédula de identidad en las oficinas y completar los pasos de ingreso.</h1>
+            <pre></pre>
+            <pre></pre>
+            <h1 style="color:darkgreen">Luego del ingreso, se activará su usuario y podrá observar el estado de sus ahorros, prestamos y otros servicios.</h1>
+            <pre></pre>
+            <h6 style="color:black"> Si ya ha completado el proceso de registro depositando los documentos, comuníquese con nosotros haciendo click <button type="button" class="btn btn-info"><a style="color:darkred" href="/contacto"> Aquí!</a></button></h6>
+		 {% endif %}
+    </div>
+    <script>window.scrollBy(0,1200)</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

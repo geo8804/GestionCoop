@@ -1,0 +1,34 @@
+{% extends 'base/base-frontend.html' %}
+
+{% block container %}
+<div class="container-fluid">
+	<table class="table">
+		<thead>
+			<tr class="table-primary">
+				<th scope="col">Nombre</th>
+				<th scope="col">Apellido</th>
+				<th scope="col">Monto Ahorrado</th>
+				<th scope="col">Cuota Mensual</th>
+				<th scope="col">Prestamo</th>
+				<th scope="col">Balance Actual Prestamo</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for value in data %}
+			<tr>
+				<td> {{value[0]}}</td>
+				<td> {{value[1]}}</td>
+				<td> {{value[2]}}</td>
+				<td> {{value[3]}}</td>
+				<td> {{value[4]}}</td>
+				<td> {{value[5]}}</td>
+			</tr>
+	
+			{% if 'socio' in session['accesoUser'] %}
+				<a href="/socio/socio-mod?idSocio={{value[0]}}">Ver</a>
+			{% endif %}
+	
+			{% endfor %}
+	</table>
+</div>
+{% endblock %}

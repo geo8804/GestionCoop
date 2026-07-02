@@ -1,0 +1,63 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<input type="hidden" name="id" value="{{prestamo[0][0]}}" class="form-control">
+			<div class="mb-3">
+				<label class="form-label">Balance Capital</label>
+				<input type="text" value="{{prestamo[0][1]}}" name="balance_capital" id="e_id_bCapital" class="form-control" onkeyup="calcular();" onkeypress="isDecimal(this,event);" required>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Tasa de Interés Actual(mensual)</label>
+				<input type="text" value="{{prestamo[0][2]}}" name="tasa_interes_vigente" id="e_id_tInteres" class="form-control" onkeyup="calcular();" onkeypress="isDecimal(this,event);" required>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Numero de Cuotas</label>
+				<input type="text" value="{{prestamo[0][3]}}" name="numero_cuota" id="e_id_nCuota" class="form-control" onkeyup="calcular();" onkeypress="isNumber(event);" required>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Monto Cuotas</label>
+				<input type="text" value="{{prestamo[0][4]}}" name="monto_cuota" id="e_id_mCuota" class="form-control" onkeypress="isDecimal(this,event);" required>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Balance Interés</label>
+				<input type="text" value="{{prestamo[0][5]}}" name="balance_interes" disabled class="form-control" onkeypress="isDecimal(this,event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Balance Préstamo</label>
+				<input type="text" value="{{prestamo[0][6]}}" name="balance_prestamo" disabled class="form-control" onkeypress="isDecimal(this,event);">
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Socios</label>
+				<select class="form-select" name="id_socio" aria-label="Default select example" required>
+					<option></option>
+					{% for value in dataSocio %}
+						{% if prestamo[0][7] == value[0] %}
+							<option value="{{value[0]}}" selected>{{value[1]}}</option>
+						{% else %}
+							<option value="{{value[0]}}">{{value[1]}}</option>
+						{% endif %}
+					{% endfor %}
+				</select>
+			</div>
+			<div class="mb-3 form-check">
+				<input type="checkbox" name="estado" {{prestamo[0][8]}} class="form-check-input">
+				<label class="form-check-label">Estado</label>
+			</div>
+
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/prestamo" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+	<script type="text/javascript" src="{{url_for('static',filename='js/backend/prestamo/accion.js')}}"></script>
+{% endblock %}

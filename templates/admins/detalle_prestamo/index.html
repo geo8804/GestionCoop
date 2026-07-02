@@ -1,0 +1,41 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+
+	<h3>{{title}}</h3>
+	{% if existR > 0 %}
+		<a href="/admins/detalle_prestamo/create?idPrestamo={{idPrestamo}}" class="btn btn-success">Agregar Cuotas
+			<!--svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16"-->
+			<path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" /></svg>
+		</a>
+	{% endif %}
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Cuota Pendiente</th>
+				<th>Fecha Corte</th>
+				<th>Fecha Pago</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for value in data %}
+				<tr>
+					<td>{{value[0]}}</td>
+					<td>{{value[1]}}</td>
+					<td>{{value[2]}}</td>
+					<td>{{value[3]}}</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

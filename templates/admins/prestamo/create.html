@@ -1,0 +1,57 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<div class="mb-3">
+				<label class="form-label">Balance Capital</label>
+				<input type="text" value="0.00" name="balance_capital" id="e_id_bCapital" class="form-control" onkeyup="calcular();" onkeypress="isDecimal(this,event);" required>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Tasa de Interés Actual(mensual)</label>
+				<input type="text" value="0.00" name="tasa_interes_vigente" id="e_id_tInteres" class="form-control" onkeyup="calcular();" onkeypress="isDecimal(this,event);" required>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Numero de Cuotas</label>
+				<input type="text" value="0" name="numero_cuota" id="e_id_nCuota" class="form-control" onkeyup="calcular();" onkeypress="isNumber(event);" required>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Monto Cuotas</label>
+				<input type="text" value="0.00" name="monto_cuota" id="e_id_mCuota" class="form-control" onkeypress="isDecimal(this,event);" required>
+			</div>
+			<!--div class="mb-3">
+				<label class="form-label">Balance Interés</label>
+				<input type="text" value="0.00" name="balance_interes" disabled class="form-control" onkeypress="isDecimal(this,event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Balance Préstamo</label>
+				<input type="text" value="0.00" name="balance_prestamo" id="e_prestamo" class="form-control" onkeypress="isDecimal(this,event);">
+			</div-->
+
+			<div class="mb-3">
+				<label class="form-label">Socios</label>
+				<select class="form-select" name="id_socio" aria-label="Default select example" required>
+					<option></option>
+					{% for value in dataSocio %}
+						<option value="{{value[0]}}">{{value[1]}}</option>
+					{% endfor %}
+				</select>
+			</div>
+			<!--<div class="mb-3 form-check">
+				<input type="checkbox" name="estado" class="form-check-input">
+				<label class="form-check-label">Estado</label>
+			</div>-->
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/prestamo" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+	<script type="text/javascript" src="{{url_for('static',filename='js/backend/prestamo/accion.js')}}"></script>
+{% endblock %}

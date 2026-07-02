@@ -1,0 +1,37 @@
+{% extends 'base/base-frontend.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+<a href="/prestamo-frontend" type="button" class="btn btn-secondary" >Regresar a Prestamos Principales</a>
+<pre></pre>
+	<h3 class="display-4">{{title}}</h3>
+	<table table class="table table-striped-dark" style="background-color:cornsilk">
+		<thead>
+			<tr>
+				<th class="table-primary">Código de Cuota</th>
+				<th class="table-primary">Cuota Pagada</th>
+				<th class="table-primary">Fecha Corte</th>
+				<th class="table-primary">Fecha Registro</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for value in data %}
+				<tr>
+					<td>{{value[0]}}</td>
+					<td>{{value[1]}}</td>
+					<td>{{value[2]}}</td>
+					<td>{{value[3]}}</td>
+					
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+{% endblock %}
+
+{% block js %}
+<script>window.scrollBy(0,600)</script>
+{% endblock %}

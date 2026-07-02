@@ -1,0 +1,78 @@
+{% extends 'base/base-frontend.html' %}
+
+{% block title %} {{title}} {% endblock %}
+{% block container %}
+
+<section class="form-reg" style="background-color:lightSlateGray">
+	<pre></pre>
+	<header>
+		<span>
+			<img src="./static/img/used/new.png" width="250" height="250" class="img-fluid">
+		</span>
+	</header>
+<div class="container">
+	<form method="post">
+		<div class="mb-3">
+			<h5>Nombre</h5>
+			<input type="text" name="nombre" class="form-control" onkeypress="isLetter(event);">
+		</div>
+		<div class="mb-3">
+			<h5>Apellido</h5>
+			<input type="text" name="apellido" class="form-control" onkeypress="isLetter(event);">
+		</div>
+		<div class="mb-3">
+			<h5>Sexo</h5>
+			<div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" name="sexo" id="inlineRadio1" value="M">
+				<label class="form-check-label" for="inlineRadio1">M</label>
+			</div>
+			<div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" name="sexo" id="inlineRadio2" value="F">
+				<label class="form-check-label" for="inlineRadio2">F</label>
+			</div>
+		</div>
+		<div class="mb-3">
+			<h5>Cédula</h5>
+			<input type="text" name="cedula" class="form-control" onkeyup="formatoCedula(this);" onchange="formatoCedula(this);" maxlength="13">
+		</div>
+		<div class="mb-3">
+			<h5>Teléfono</h5>
+			<input type="text" name="telefono" class="form-control" onkeyup="formatoMovil(this);" onchange="formatoMovil(this);" maxlength="14">
+		</div>
+		<div class="mb-3">
+			<h5>Dirección</h5>
+			<textarea class="form-control" name="direccion" rows="3" onkeypress="isAlphaNumeric2(event);"></textarea>
+		</div>
+		<div class="mb-3">
+			<h5>Correo (Con este correo iniciará sesión)</h5>
+			<input type="email" name="email" class="form-control" onkeypress="isAlphaNumeric2(event);">
+		</div>
+		<div class="mb-3">
+			<h5>Contraseña</h5>
+			<input type="password" name="password" class="form-control">
+		</div>
+		<pre></pre>
+		<pre></pre>
+		<pre></pre>
+		<pre></pre>
+		<div class="mb-3 form-check">
+			<input type="checkbox" name="estado" class="form-check-input">
+			<h5>Aceptar términos establecidos en los documentos de la Cooperativa. <a
+					href="/contacto"  style="color:honeydew">Solicite Aquí!</a></p></h5>
+		</div>
+
+		<button type="submit" class="btn btn-info">Guardar</button>
+		<a href="/login" class="btn btn-danger">Cancelar</a>
+	</form>
+</div>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+</section>
+<script>window.scrollBy(0,650)</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

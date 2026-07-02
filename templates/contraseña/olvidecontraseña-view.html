@@ -1,0 +1,64 @@
+{% extends 'base/base-frontend.html' %}
+
+{% block container %}
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-6 col-sm-2"> <a href="/">
+            <button type="button" class="btn btn-link">
+             <img src="./static/img/used/home.png"width="80" height="80" class="img-fluid button">
+            </button>
+            </a>
+        </div>
+        <div class="col-6 col-md-4"> </div>  
+        <div class="col-6 col-md-4"></div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+  
+    <div class="col-6 col-md-6"> 
+        <section class="vh-100">
+            <div class="container-fluid h-custom">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-md-15">
+                        <img src="./static/img/used/coop.png" width="550" height="450" class="img-fluid" alt="Sample image">
+                    </div>
+                </div>       
+            </div>
+        </section> 
+    </div>
+
+    <div class="col-6 col-md-6">
+        <div class="pincipal bg-success p-2 text-dark bg-opacity-10" style="background-image:url(./static/img/acss.jpg);">
+            <section><!--form-->
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="signup-form"><!--sign up form-->
+                                <h2 style="color:rgb(16, 71, 16);">Restablecer Contraseña</h2>
+                                <PRE></PRE>
+                                <pre></pre>
+                                <h3>Introduzca su  correo electrónico</h3>
+                            
+                                <form method="post" action="/user_forget_password_email">
+                                    <div class="form-group">
+                                        <label></label>
+                                        <input type="text" name="username_reset" class="form-control" value="{{request.form.username}}" autocomplete="off">
+                                    </div>
+                                    <pre></pre>
+                                    <button type="submit" class="btn btn-primary">Restablecer contraseña</button>
+                                </form>
+                            </div><!--/sign up form-->
+                        </div>
+                    </div>
+                </div>
+            </section><!--/form-->        
+        </div>
+    </div>
+</div>
+</div>
+
+<script>window.scrollBy(0,700)</script>
+{% endblock %}

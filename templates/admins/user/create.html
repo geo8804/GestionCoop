@@ -1,0 +1,180 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<div class="mb-3">
+				<label class="form-label">Nombre</label>
+				<input type="text" name="nombre" class="form-control" onkeypress="isLetter(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Apellido</label>
+				<input type="text" name="apellido" class="form-control" onkeypress="isLetter(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Telefono</label>
+				<input type="text" name="telefono" class="form-control" onkeyup="formatoMovil(this);" onchange="formatoMovil(this);" maxlength="14">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Direccion</label>
+				<textarea class="form-control" name="direccion" rows="3" onkeypress="isAlphaNumeric2(event);"></textarea>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Nickname</label>
+				<input type="text" name="nickname" class="form-control" onkeypress="isAlphaNumeric(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Contraseña</label>
+				<input type="password" name="password" class="form-control">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Departamentos</label>
+				<select class="form-select" name="id_departamento" aria-label="Default select example">
+					<option></option>
+					{% for value in dataDepartamento %}
+					<option value="{{value[0]}}">{{value[1]}}</option>
+					{% endfor %}
+				</select>
+			</div>
+			
+			<fieldset class="border p-2">
+				<legend class="float-none w-auto">Accesos</legend>
+
+				<div class="mb-3">
+					<div class="row align-items-start">
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio">
+							Socio
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio-create">
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio-update">
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio_aporte">
+							Socio Aporte
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="socio_aporte-create">
+									Create
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="prestamo">
+							Prestamo
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="prestamo-create">
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="prestamo-update">
+									Update
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<div class="row align-items-start">
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="familiar_socio">
+							Familiar Socio
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="familiar_socio-create">
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="familiar_socio-update">
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="beneficiario_socio">
+							Beneficiario Socio
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="beneficiario_socio-create">
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="beneficiario_socio-update">
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="detalle_prestamo">
+							Detalle Prestamo
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="detalle_prestamo-create">
+									Create
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="mb-3">
+					<div class="row align-items-start">
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="departamento">
+							Departamento
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="departamento-create">
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="departamento-update">
+									Update
+								</li>
+							</ul>
+						</div>
+						<div class="col">
+							<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="user">
+							Usuario
+							<ul class="list-group">
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="user-create">
+									Create
+								</li>
+								<li class="list-group-item">
+									<input class="form-check-input me-1" type="checkbox" name="accesos[]" value="user-update">
+									Update
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</fieldset>
+
+			<div class="mb-3 form-check">
+				<input type="checkbox" name="estado" class="form-check-input">
+				<label class="form-check-label">Estado</label>
+			</div>
+
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/user" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<input type="hidden" name="id" value="{{departamento[0][0]}}">
+			<div class="mb-3">
+				<label class="form-label">Nombre</label>
+				<input type="text" name="nombre" value="{{departamento[0][1]}}" class="form-control" onkeypress="isLetter(event);">
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Ubicacion</label>
+				<input type="text" name="ubicacion" value="{{departamento[0][2]}}" class="form-control" onkeypress="isAlphaNumeric2(event);">
+			</div>
+			<div class="mb-3 form-check">
+				<input type="checkbox" name="estado" {{departamento[0][3]}} class="form-check-input">
+				<label class="form-check-label">Estado</label>
+			</div>
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/departamento" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

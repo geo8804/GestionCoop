@@ -1,0 +1,79 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+
+	<h3>{{title}}</h3>
+
+	<a href="/admins/prestamo/create" class="btn btn-warning">Insertar Préstamo
+		<!--svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16"-->
+		<path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" /></svg>
+	</a>
+
+	<br><br>
+	<div class="container">
+		<div class="input-group mb-3">
+			<span class="input-group-text" id="inputGroup-sizing-default">Buscador</span>
+			<input type="text" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" onkeyup="buscador(this);">
+		</div>
+	</div>
+
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Balance Capital</th>
+				<th>Tasa de Interés Actual</th>
+				<th>Cantidad de Cuotas</th>
+				<!--th>Cuotas Pendientes</th-->
+				<th>Monto Cuotas</th>
+				<th>Socio</th>
+				<th>Detalle Préstamo</th>
+				<!--th>Proxima Fecha de Pago</th-->
+				<th>Fecha Registro</th>
+				<th>Sub Estado</th>
+				<th>Estado</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for value in data %}
+				<tr class="e_class_datos" data-info="{{value[0]}} {{value[1]}} {{value[2]}} {{value[3]}} {{value[4]}} {{value[5]}} {{value[6]}} {{value[7]}}">
+					<td>{{value[0]}}</td>
+					<td>{{value[1]}}</td>
+					<td>{{value[2]}} %</td>
+					<td>{{value[3]}}</td>
+					<!--td>{{value[0]}}</td-->
+					<td>{{value[4]}}</td>
+					<td>{{value[5]}}</td>
+					
+					<td>
+						<a href="/admins/detalle_prestamo?idPrestamo={{value[0]}}">Pagar Cuotas</a>
+					</td>
+					<!--td>{{value[0]}}</td-->
+					<td>{{value[6]}}</td>
+					<td>{{value[8]}}</td>
+					<td>
+						{% if value[7] == 1 %}
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg" viewBox="0 0 16 16">
+								<path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+							</svg>
+						{% else %}
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
+								<path fill-rule="evenodd" d="M13.854 2.146a.5.5 0 0 1 0 .708l-11 11a.5.5 0 0 1-.708-.708l11-11a.5.5 0 0 1 .708 0Z"/>
+								<path fill-rule="evenodd" d="M2.146 2.146a.5.5 0 0 0 0 .708l11 11a.5.5 0 0 0 .708-.708l-11-11a.5.5 0 0 0-.708 0Z"/>
+							</svg>
+						{% endif %}
+					</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+{% endblock %}
+
+{% block js %}
+	<script type="text/javascript" src="{{url_for('static',filename='js/unicoBuscador.js')}}"></script>
+{% endblock %}

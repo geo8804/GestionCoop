@@ -1,0 +1,48 @@
+{% extends 'base/base-frontend.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+<a href="/montop" type="button" class="btn btn-dark" >Regresar al menú principal</a>
+	<h3 class="display-4">{{title}}</h3>
+	
+	<table class="table table-striped-dark" style="background-color:powderblue">
+		<thead>
+			<tr>
+				<th class="table-dark">Codigo Prestamo</th>
+				<th class="table-dark">Balance Capital</th>
+				<th class="table-dark">Tasa de Interés Actual</th>
+				<th class="table-dark">Cantidad de Cuotas</th>
+				<th class="table-dark">Monto Cuotas</th>
+				<th class="table-dark">Socio</th>
+				<th class="table-dark">Detalle Préstamo</th>
+				<th class="table-dark">Fecha Registro</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for value in data %}
+				<tr>
+					<td>{{value[0]}}</td>
+					<td>{{value[1]}}</td>
+					<td>{{value[2]}} %</td>
+					<td>{{value[3]}}</td>
+					<td>{{value[5]}}</td>
+					<td>{{value[8]}}</td>
+					<td>
+						<a href="/detalle_prestamo-frontend?idPrestamo={{value[0]}}">Ver</a>
+					</td>
+					<td>{{value[9]}}</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	<script>window.scrollBy(0,900)</script>
+{% endblock %}
+
+{% block js %}
+<script>window.scrollBy(0,900)</script>
+{% endblock %}
+

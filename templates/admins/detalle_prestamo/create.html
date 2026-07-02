@@ -1,0 +1,29 @@
+{% extends 'admins/base/base.html' %}
+
+{% block title %} {{title}} {% endblock %}
+
+{% block css %} 
+{% endblock %}
+
+{% block container %}
+	<div class="container">
+		<form method="post">
+			<input type="hidden" name="id_prestamo" value="{{idPrestamo}}">
+			<div class="mb-3">
+				<label class="form-label">Cuota Pagada</label>
+				<input type="text" name="cuota_pagada" value="{{cuotaPagada}}" class="form-control" onkeypress="isDecimal(this,event);" required>
+				<p>
+					<b>Nota: </b><br>
+					Cuota pendiente a pagar: <b>{{cuotaPagada}}</b><br>
+					Cuota maxima a pagar: <b>{{cuotaMaxima}}</b><br>
+					Proxima fecha pago: <b>{{fechaCorte}}</b>
+				</p>
+			</div>
+			<button type="submit" class="btn btn-primary">Guardar</button>
+			<a href="/admins/detalle_prestamo?idPrestamo={{idPrestamo}}" class="btn btn-danger">Cancelar</a>
+		</form>
+	</div>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

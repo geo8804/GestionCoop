@@ -1,0 +1,92 @@
+{% extends 'base/base-frontend.html' %}
+
+{% block container %}
+<div class="container-fluid" >
+		<div class="row"class="card-body" >
+			<div class="col-6">
+				<div class="page-section">
+					<div class="card text-bg-primary mb-3" style="background-color:powderblue" style="max-width: 48rem;" >
+					  <h1 class="display-3" class="text-center wow fadeInUp">Contactanos!</h1>
+				
+					  <form class="main-form" >
+						<div class="row mt-5 ">
+						  <div class="col-12 col-sm-6 py-2 wow fadeInLeft">
+							<input type="text" class="form-control" placeholder="Nombre Completo">
+						  </div>
+						  <div class="col-12 col-sm-6 py-2 wow fadeInRight">
+							<input type="text" class="form-control" placeholder="Correo Electrónico">
+						  </div>
+						  <div class="col-12 col-sm-6 py-2 wow fadeInLeft" data-wow-delay="300ms">
+							<input type="date" class="form-control">
+						  </div>
+						  <div class="col-12 col-sm-6 py-2 wow fadeInRight" data-wow-delay="300ms">
+							<select name="departement" id="departement" class="custom-select">
+							  <option value="general">Información sobre Prestamos</option>
+							  <option value="cardiology">Información sobre Ahorros</option>
+							  <option value="dental">Formar parte de la Cooperativa</option>
+							  <option value="neurology">Otra información</option>
+							</select>
+						  </div>
+						  <div class="col-12 py-2 wow fadeInUp" data-wow-delay="300ms">
+							<input type="text" class="form-control" placeholder="Numero Telefónico">
+						  </div>
+						  <div class="col-12 py-2 wow fadeInUp" data-wow-delay="300ms">
+							<textarea name="message" id="message" class="form-control" rows="6" placeholder="Escriba su mensaje aqui..."></textarea>
+						  </div>
+						</div>
+				
+						<button type="submit" class="btn btn-success mt-3 wow zoomIn">Enviar Mensaje</button>
+					  </form>
+					</div>
+				  </div> <!-- .page-section -->
+			</div>
+	
+			<div class="col-6">
+				<div class="row">
+					<h3>
+						Visitanos!
+						
+						<pre></pre>
+						<pre></pre>
+						<small class="text-muted">Estamos ubicados en la Calle 06, esquina Jesús Piñeiro, El Cacique, Santo
+							Domingo</small>
+					</h3>
+				</div>
+				<pre></pre>
+				<pre></pre>
+				
+				<div class="map-responsive">
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d946.2216199084935!2d-69.93219618881653!3d18.443462703817183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sdo!4v1650857574690!5m2!1ses!2sdo"
+						width="450" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade" class="border border-danger"></iframe>
+				</div>
+				<pre></pre>
+				<pre></pre>
+	
+				<div class="container-fluid">
+					<div class="row-fluid">
+						<h3>
+							Encuentranos en
+							<small class="text-muted">Nuestras Redes Sociales:</small>
+						</h3>
+					</div>
+			
+					<pre></pre>
+					<button type="button" class="btn btn-outline-primary social">
+						<img src="/static/img/social/ws.png" width="150" height="650" class="img-fluid">
+					</button>
+					<button type="button" class="btn btn-outline-primary social">
+						<img src="/static/img/social/fb.png" width="150" height="650" class="img-fluid">
+					</button>
+					<button type="button" class="btn btn-outline-primary social">
+						<img src="/static/img/social/in.png" width="150" height="650" class="img-fluid">
+					</button>
+				</div>
+			</div>
+		</div>
+</div>
+<script>window.scrollBy(0,600)</script>
+<script src="https://kit.fontawesome.com/86c9d1387f.js" crossorigin="anonymous"></script>
+
+{% endblock %}
